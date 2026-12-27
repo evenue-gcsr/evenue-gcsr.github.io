@@ -20,6 +20,11 @@
 .navbtns a small{display:block;color:#777;font-size:.75rem}
 .navbtns a.nx{text-align:right}
 .navbtns span{flex:1}
+.mbar{position:sticky;top:0;z-index:5;display:flex;gap:.5rem;background:var(--bg);padding:.5rem 0;margin:0 0 12px;border-bottom:1px solid var(--line)}
+.mbar select{flex:1 1 0;width:0;min-width:0;text-overflow:ellipsis;font:.88rem Arial,sans-serif;padding:.5rem .4rem;border:1px solid #cfc9bb;border-radius:6px;background:#fff;color:var(--ink)}
+.mbar select.pgsel{flex:0 0 auto;width:8.2rem}
+.scan figure{scroll-margin-top:64px}
+@media (min-width:1180px){.mbar{display:none}}
 @media (min-width:1180px){
   .reader{grid-template-columns:240px minmax(0,1fr) 270px;gap:1.4rem;padding:0 1.2rem}
   .reader .wrap{max-width:none;margin:0;padding:1.5rem 0}
@@ -66,6 +71,7 @@
 <div class="wrap">
   <p class="back"><a id="back" href="index.html">← Back</a></p>
   <h2 id="title"></h2>
+  <div class="mbar" id="mbar"></div>
   <div id="doc"></div>
   <nav class="navbtns" id="navbtns"></nav>
 </div>
@@ -109,6 +115,19 @@ else {
   if (it.scan && it.pages) R += '<div class="pane" id="offslot"><h4>Offline reading</h4></div>';
   R += '<div class="pane who"><h4>Prepared by</h4><b>' + esc(SITE.name) + '</b><br>' + esc(SITE.role) + '<br>' + esc(SITE.college) + '</div>';
   document.getElementById('rside').innerHTML = R;
+  // phone bar: unit list and page list that stay at the top
+  let mo = '';
+  c.sections.forEach((S, a) => {
+    let g = '';
+    S.items.forEach((I, b) => { if (I.drive || I.scan) { const [k, rest] = split(I.title); g += '<option value="' + a + '_' + b + '"' + (a === si && b === ii ? ' selected' : '') + '>' + esc(k + (rest ? ': ' + rest : '')) + '</option>'; } });
+    if (g) mo += c.sections.length > 1 ? '<optgroup label="' + esc(S.heading) + '">' + g + '</optgroup>' : g;
+  });
+  let mb = '<select aria-label="Go to unit" id="usel">' + mo + '</select>';
+  if (it.scan && it.pages) { let po = ''; for (let p = 1; p <= it.pages; p++) po += '<option value="' + p + '">Page ' + p + ' / ' + it.pages + '</option>'; mb += '<select class="pgsel" aria-label="Go to page" id="psel">' + po + '</select>'; }
+  document.getElementById('mbar').innerHTML = mb;
+  document.getElementById('usel').onchange = e => { const [a, b] = e.target.value.split('_'); location.href = 'view.html?c=' + c.id + '&s=' + a + '&i=' + b; };
+  const psel = document.getElementById('psel');
+  if (psel) psel.onchange = e => document.getElementById('pg' + e.target.value).scrollIntoView();
   const pos = flat.findIndex(x => x.a === si && x.b === ii), pv = flat[pos - 1], nx = flat[pos + 1];
   const nb = (x, cls, lab) => x ? '<a class="' + cls + '" href="view.html?c=' + c.id + '&s=' + x.a + '&i=' + x.b + '"><small>' + lab + '</small>' + (cls === 'pv' ? '← ' : '') + esc(x.k) + (cls === 'nx' ? ' →' : '') + '</a>' : '<span></span>';
   document.getElementById('navbtns').innerHTML = (pv || nx) ? nb(pv, 'pv', 'Previous') + nb(nx, 'nx', 'Next') : '';
@@ -150,7 +169,7 @@ else {
     const pl = document.getElementById('pgs');
     if (pl && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => es.forEach(e => {
-        if (e.isIntersecting) { const p = e.target.id.slice(2); pl.querySelectorAll('a').forEach(x => x.classList.toggle('on', x.dataset.p === p)); }
+        if (e.isIntersecting) { const p = e.target.id.slice(2); pl.querySelectorAll('a').forEach(x => x.classList.toggle('on', x.dataset.p === p)); if (psel) psel.value = p; }
       }), { rootMargin: '-45% 0px -50% 0px' });
       s.querySelectorAll('figure').forEach(f => io.observe(f));
     }
