@@ -24,7 +24,9 @@
 .mbar select{flex:1 1 0;width:0;min-width:0;text-overflow:ellipsis;font:.88rem Arial,sans-serif;padding:.5rem .4rem;border:1px solid #cfc9bb;border-radius:6px;background:#fff;color:var(--ink)}
 .mbar select.pgsel{flex:0 0 auto;width:8.2rem}
 .scan figure{scroll-margin-top:64px}
-@media (min-width:1180px){.mbar{display:none}}
+.mwho{text-align:center;font:.82rem/1.5 Arial,sans-serif;color:#6a7280;margin:16px auto 4px;max-width:900px;padding-top:12px;border-top:1px solid var(--line)}
+.mwho b{color:var(--accent)}
+@media (min-width:1180px){.mbar,.mwho{display:none}}
 @media (min-width:1180px){
   .reader{grid-template-columns:240px minmax(0,1fr) 270px;gap:1.4rem;padding:0 1.2rem}
   .reader .wrap{max-width:none;margin:0;padding:1.5rem 0}
@@ -74,6 +76,7 @@
   <div class="mbar" id="mbar"></div>
   <div id="doc"></div>
   <nav class="navbtns" id="navbtns"></nav>
+  <p class="mwho" id="mwho"></p>
 </div>
 <aside class="side rside" id="rside"></aside>
 </div>
@@ -115,6 +118,7 @@ else {
   if (it.scan && it.pages) R += '<div class="pane" id="offslot"><h4>Offline reading</h4></div>';
   R += '<div class="pane who"><h4>Prepared by</h4><b>' + esc(SITE.name) + '</b><br>' + esc(SITE.role) + '<br>' + esc(SITE.college) + '</div>';
   document.getElementById('rside').innerHTML = R;
+  document.getElementById('mwho').innerHTML = 'Prepared by <b>' + esc(SITE.name) + '</b><br>' + esc(SITE.role) + ', ' + esc(SITE.college);
   // phone bar: unit list and page list that stay at the top
   let mo = '';
   c.sections.forEach((S, a) => {
