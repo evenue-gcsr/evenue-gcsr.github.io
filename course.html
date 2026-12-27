@@ -26,7 +26,6 @@
   <section class="hero" style="padding-top:.5rem">
     <h1 id="title"></h1><p class="role" id="cls"></p><p class="book" id="book"></p>
   </section>
-  <div id="offall"></div>
   <div id="sections"></div>
 </div>
 <footer id="foot"></footer>
@@ -47,28 +46,14 @@ document.getElementById('sections').innerHTML = c.sections.map((s, si) => `
     ${it.drive || it.scan ? `<a class="btn${!it.scan ? ' needsnet' : ''}" href="view.html?c=${c.id}&s=${si}&i=${ii}">Read${it.pages ? ' · ' + it.pages + ' pp' : ''}</a>`
                : '<span class="soon">Coming soon</span>'}</li>`).join('')}
   </ul></section>`).join('');
-// Offline status and "save whole course"
+// Offline status tags
 const scans = c.sections.flatMap((s, si) => s.items.map((it, ii) => ({ it, si, ii }))).filter(x => x.it.scan && x.it.pages);
 async function refreshTags() {
   let all = true;
   for (const x of scans) { const done = (await OFF.count(x.it)) === x.it.pages; document.getElementById('t' + x.si + '_' + x.ii).hidden = !done; all = all && done; }
   return all;
 }
-if (scans.length && OFF.ok) {
-  const box = document.getElementById('offall');
-  box.className = 'offbar';
-  box.innerHTML = '<button class="offbtn" id="saveall">Save whole course for offline</button><span id="offmsg"></span>';
-  const btn = document.getElementById('saveall'), msg = document.getElementById('offmsg');
-  refreshTags().then(all => { if (all) { btn.disabled = true; btn.textContent = '✓ Whole course saved for offline'; } });
-  btn.onclick = async () => {
-    const total = scans.reduce((a, x) => a + x.it.pages, 0); let base = 0;
-    btn.disabled = true;
-    try {
-      for (const x of scans) { await OFF.save(x.it, n => { msg.textContent = 'Saving… ' + (base + n) + ' of ' + total + ' pages'; }); base += x.it.pages; }
-      msg.textContent = ''; btn.textContent = '✓ Whole course saved for offline'; refreshTags();
-    } catch (e) { msg.textContent = 'Could not save – check your internet and try again.'; btn.disabled = false; refreshTags(); }
-  };
-}
+if (scans.length && OFF.ok) refreshTags();
 if (!navigator.onLine) document.querySelectorAll('.needsnet').forEach(a => { a.outerHTML = '<span class="tag net">Needs internet</span>'; });
 </script>
 </body>
