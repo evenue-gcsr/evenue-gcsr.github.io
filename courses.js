@@ -69,15 +69,17 @@ const COURSES = [
     sections: [
       {
         heading: "Lecture notes",
+        banner: "Units 1–3 · Common to all students",
+        note: "Units 4 and 5 are different for each subject (Computers, Commerce, Physics, etc.) and will be added soon.",
         items: [
           { title: "Unit 1: Infrastructure and Platforms for Building Applications using AI", pages: 17,
-            drive: "https://drive.google.com/file/d/1ulc9ur64Y8FuvviJ0lc8gNUAvnvG9WP2/view?usp=sharing",
+            drive: "https://drive.google.com/file/d/1ulc9ur64Y8FuvviJ0lc8gNUAvnvG9WP2/view?usp=sharing", scan: "pages/ai/u1",
             topics: "AI hardware: CPU, GPU, TPU, NPU, RAM, VRAM, HDD, SSD; online and desktop platforms such as Google AutoML, H2O.ai and Teachable Machine" },
           { title: "Unit 2: Foundations of Data: Types, Ethics and Utility in Building Applications using AI", pages: 17,
-            drive: "https://drive.google.com/file/d/1B_uzW9a21N7lEficHGOH3FJYUpdwpPtS/view?usp=sharing",
+            drive: "https://drive.google.com/file/d/1B_uzW9a21N7lEficHGOH3FJYUpdwpPtS/view?usp=sharing", scan: "pages/ai/u2",
             topics: "Data as the fuel for AI, data vs information vs knowledge, structured and unstructured data, data modalities and formats, data repositories" },
           { title: "Unit 3: The AI Data Pipeline: From Collection to Model Readiness", pages: 14,
-            drive: "https://drive.google.com/file/d/17jb37RJgArrdapjKndPI0SxG-4H3YeT3/view?usp=sharing",
+            drive: "https://drive.google.com/file/d/17jb37RJgArrdapjKndPI0SxG-4H3YeT3/view?usp=sharing", scan: "pages/ai/u3",
             topics: "Pipeline stages and components, data collection methods (surveys, sensors and IoT, logs, web scraping, APIs), annotation, preprocessing, splitting" },
         ],
       },
