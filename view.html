@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Read | Electronics Course Resources</title>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
+<style>
+.scan{max-width:900px;margin:0 auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.scan figure{margin:0 0 18px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.06);overflow:hidden}
+.scan img{display:block;width:100%;height:auto;aspect-ratio:1100/1555;pointer-events:none;-webkit-user-drag:none}
+.scan figcaption{font-size:.78rem;color:#777;text-align:center;padding:4px 0 6px;border-top:1px solid var(--line)}
+.pgcount{font-size:.85rem;color:#666;margin:-6px 0 14px}
+@media print{body{display:none!important}}
+</style>
 </head>
 <body>
 <div class="top"><a href="index.html">Electronics Course Resources</a>
@@ -12,21 +20,34 @@
 <div class="wrap">
   <p class="back"><a id="back" href="index.html">← Back</a></p>
   <h2 id="title"></h2>
-  <iframe class="viewer" id="viewer" title="Document viewer" allow="autoplay"></iframe>
+  <div id="doc"></div>
 </div>
 <script>document.write('<script src="courses.js?v=' + Date.now() + '"><\/script>')</script>
 <script>
 const q = new URLSearchParams(location.search);
 const c = COURSES.find(x => x.id === q.get('c'));
 const it = c && c.sections[+q.get('s')] && c.sections[+q.get('s')].items[+q.get('i')];
-if (!it || !it.drive) { location.href = 'index.html'; }
+const doc = document.getElementById('doc');
+if (!it || !(it.drive || it.scan)) { location.href = 'index.html'; }
 else {
   document.title = it.title + ' | ' + c.title;
   document.getElementById('title').textContent = c.title + ' · ' + it.title;
   document.getElementById('back').href = 'course.html?c=' + c.id;
-  // Turn any Google Drive share link into the embedded preview link
-  const m = it.drive.match(/\/d\/([^/?#]+)/) || it.drive.match(/[?&]id=([^&#]+)/);
-  document.getElementById('viewer').src = m ? 'https://drive.google.com/file/d/' + m[1] + '/preview' : it.drive;
+  if (it.scan && it.pages) {
+    // Show the document as page pictures, one below the other
+    const n = it.pages, pad = x => String(x).padStart(2, '0');
+    let h = '<p class="pgcount">' + n + ' pages · scroll down to read</p><div class="scan">';
+    for (let p = 1; p <= n; p++)
+      h += '<figure><img src="' + it.scan + '/p' + pad(p) + '.webp" alt="Page ' + p + '" loading="' + (p <= 2 ? 'eager' : 'lazy') + '" draggable="false"><figcaption>Page ' + p + ' of ' + n + '</figcaption></figure>';
+    doc.innerHTML = h + '</div>';
+    const s = doc.querySelector('.scan');
+    ['contextmenu', 'dragstart', 'copy'].forEach(e => s.addEventListener(e, ev => ev.preventDefault()));
+  } else {
+    // Turn any Google Drive share link into the embedded preview link
+    const m = it.drive.match(/\/d\/([^/?#]+)/) || it.drive.match(/[?&]id=([^&#]+)/);
+    doc.innerHTML = '<iframe class="viewer" title="Document viewer" allow="autoplay"></iframe>';
+    doc.firstChild.src = m ? 'https://drive.google.com/file/d/' + m[1] + '/preview' : it.drive;
+  }
 }
 </script>
 </body>
