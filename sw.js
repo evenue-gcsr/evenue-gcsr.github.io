@@ -1,6 +1,6 @@
-// Offline support for the Electronics Course Resources app
-const SHELL = 'shell-v1', PAGES = 'pages-v1';
-const CORE = ['./', 'index.html', 'course.html', 'view.html', 'styles.css', 'courses.js', 'app.js',
+// Offline support for the e-VENUe app
+const SHELL = 'shell-v2', PAGES = 'pages-v1';
+const CORE = ['./', 'index.html', 'course.html', 'view.html', 'install.html', 'styles.css', 'courses.js', 'app.js',
   'manifest.webmanifest', 'app-icon-192.png', 'app-icon-512.png',
   'icon-aif.webp', 'icon-ai.webp', 'icon-ct.webp', 'icon-co.webp', 'icon-de.webp', 'icon-rob.webp', 'icon-iot.webp'];
 

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to install | e-VENUe</title>
+<meta name="description" content="How to install the e-VENUe app on an Android phone, iPhone or computer, and read notes without internet.">
+<link rel="stylesheet" href="styles.css?v=4">
+<script>try{if(localStorage.getItem('evenue_theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f5c63">
+<link rel="apple-touch-icon" href="app-icon-192.png">
+<style>
+.installbtn{margin-left:1.2rem;background:#e0a33a;color:#1c2430;border:0;border-radius:16px;padding:.3rem .9rem;font:bold .85rem Arial,sans-serif;cursor:pointer}
+[hidden]{display:none!important}
+.steps{margin:.4rem 0 0;padding-left:1.4rem}
+.steps li{margin:.45rem 0}
+.guide h2{display:flex;align-items:center;gap:.5rem}
+.guide h2 span{font-size:1.4rem}
+.note{font:.9rem Arial,sans-serif;color:var(--muted);margin:.6rem 0 0}
+.k{display:inline-block;font:bold .82rem Arial,sans-serif;background:#eef3f3;color:var(--accent);border:1px solid #cfe0e0;border-radius:5px;padding:0 .4rem}
+[data-theme=dark] .k{background:#22363a;border-color:#2f4a4f;color:#9fdde2}
+.big{display:inline-block;margin-top:.6rem}
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html">e-VENUe</a>
+  <nav><a href="index.html#courses">All courses</a><button class="installbtn" hidden onclick="installApp()">Install app</button><button class="themebtn" onclick="toggleTheme()">☾</button></nav></div>
+<div class="wrap guide">
+  <p class="back"><a href="index.html">← Back to home</a></p>
+  <section class="hero" style="padding-top:.5rem">
+    <h1>How to install e-VENUe</h1>
+    <p class="role">Takes less than a minute. Free. No Play Store needed.</p>
+    <p>Once installed, e-VENUe opens from its own icon like any other app, and the units you save can be read without internet.</p>
+    <button class="btn big installbtn2" hidden onclick="installApp()">Install e-VENUe now</button>
+  </section>
+
+  <section class="card">
+    <h2><span>🤖</span> Android phone</h2>
+    <ol class="steps">
+      <li>Open <b>bsch-electronics.github.io</b> in <b>Google Chrome</b>.</li>
+      <li>Tap the yellow <span class="k">Install app</span> button at the top of the page.<br>
+        If you don't see it, tap Chrome's menu <span class="k">⋮</span> (top right) and choose <span class="k">Install app</span> or <span class="k">Add to Home screen</span>.</li>
+      <li>Tap <span class="k">Install</span>. The <b>e-VENUe</b> icon appears on your home screen.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><span>🍎</span> iPhone or iPad</h2>
+    <ol class="steps">
+      <li>Open <b>bsch-electronics.github.io</b> in <b>Safari</b>.</li>
+      <li>Tap the <span class="k">Share</span> button (a square with an arrow pointing up).</li>
+      <li>Scroll down and tap <span class="k">Add to Home Screen</span>, then tap <span class="k">Add</span>.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><span>💻</span> Laptop or desktop computer</h2>
+    <ol class="steps">
+      <li>Open <b>bsch-electronics.github.io</b> in <b>Google Chrome</b> or <b>Microsoft Edge</b>.</li>
+      <li>Click the <span class="k">Install app</span> button at the top of the page, or the small install icon at the right end of the address bar.</li>
+      <li>Click <span class="k">Install</span>. e-VENUe opens in its own window and gets a desktop / Start-menu shortcut.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><span>📶</span> Reading without internet</h2>
+    <ol class="steps">
+      <li>Open any unit while you have internet.</li>
+      <li>Tap <span class="k">Save for offline</span> and wait until it shows <span class="k">✓ Saved</span>.</li>
+      <li>That unit now opens anytime, even with mobile data switched off. Units marked <span class="k">✓ Offline</span> on the course page are saved.</li>
+    </ol>
+    <p class="note">New notes and corrections appear automatically whenever you open the app with internet. You never need to reinstall.</p>
+  </section>
+
+  <section class="card">
+    <h2><span>💡</span> Handy features</h2>
+    <ul class="steps">
+      <li><b>Continue reading</b> – the home page takes you back to the unit and page you were reading last.</li>
+      <li><b>Search</b> – type a topic (for example “flip flop” or “GPU”) on the home page to find the right unit.</li>
+      <li><b>Page size</b> – tap <span class="k">🔍 100%</span> inside a unit to make the pages bigger.</li>
+      <li><b>Night mode</b> – tap <span class="k">☾</span> at the top for a dark screen when reading at night.</li>
+    </ul>
+  </section>
+</div>
+<footer id="foot"></footer>
+<script src="app.js"></script>
+<script>document.write('<script src="courses.js?v=' + Date.now() + '"><\/script>')</script>
+<script>
+setFooter();
+// show the big install button too whenever the browser offers installation
+new MutationObserver(() => document.querySelectorAll('.installbtn2').forEach(b => b.hidden = document.querySelector('.installbtn').hidden))
+  .observe(document.querySelector('.installbtn'), { attributes: true, attributeFilter: ['hidden'] });
+</script>
+</body>
+</html>

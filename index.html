@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>e-VENUe | Course Notes, Sri GCSR Degree College</title>
 <meta name="description" content="Lecture notes and lab manuals for Electronics students at Sri GCSR Degree College, Rajam.">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
+<script>try{if(localStorage.getItem('evenue_theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f5c63">
 <link rel="apple-touch-icon" href="app-icon-192.png">
@@ -20,17 +21,40 @@
 [hidden]{display:none!important}
 .hero .intro{max-width:46rem;line-height:1.6;margin:.6rem 0}
 .hero .by{font:italic .9rem Arial,sans-serif;color:var(--muted);margin:.4rem 0 0}
+.hero .howto{margin:.7rem 0 0;font-size:.92rem}
+.cont{display:flex;justify-content:space-between;align-items:center;gap:1rem;text-decoration:none;color:var(--ink);border-left:5px solid var(--accent);font-family:Arial,sans-serif}
+.cont small{display:block;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.15rem}
+.cont b{color:var(--accent)}.cont em{color:var(--muted);font-style:normal;font-size:.88rem}
+.cont .go{background:var(--accent);color:#fff;border-radius:5px;padding:.4rem .9rem;font-size:.85rem;white-space:nowrap}
+[data-theme=dark] .cont .go{background:#1d7b83}
+.search{padding:.8rem 1rem}
+.search input{width:100%;font:1rem Arial,sans-serif;padding:.65rem .8rem;border:1px solid #cfc9bb;border-radius:6px;background:#fff;color:var(--ink)}
+.results{list-style:none;margin:.6rem 0 0;padding:0;max-height:60vh;overflow-y:auto}
+.results a{display:block;padding:.55rem .4rem;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-family:Arial,sans-serif;font-size:.92rem}
+.results a b{color:var(--accent)}
+.results small{display:block;color:var(--muted);font-size:.8rem;margin-top:.1rem}
+.results .none{padding:.5rem .4rem;color:var(--muted);font:.9rem Arial,sans-serif}
+mark{background:#fbe3a6;color:inherit;padding:0 1px;border-radius:2px}
+@media (max-width:600px){.cont{flex-direction:column;align-items:flex-start;gap:.6rem}}
 </style>
 </head>
 <body>
 <div class="top"><a href="index.html">e-VENUe</a>
-  <nav><a href="#courses">Courses</a><a href="#about">About</a><button class="installbtn" hidden onclick="installApp()">Install app</button></nav></div>
+  <nav><a href="#courses">Courses</a><a href="#about">About</a><button class="installbtn" hidden onclick="installApp()">Install app</button><button class="themebtn" onclick="toggleTheme()">☾</button></nav></div>
 <div class="wrap">
   <section class="hero">
     <h1 id="name">e-VENUe</h1>
     <p class="role">A learning venue for every student</p>
     <p class="intro">Not every student has a textbook, a printer or a steady internet connection. e-VENUe was created so that every student can read the same clear, well-organised notes — unit by unit, page by page — free of cost, and even offline.</p>
     <p class="by">Prepared by <span id="by"></span></p>
+    <p class="howto"><a href="install.html">📲 How to install e-VENUe on your phone</a></p>
+  </section>
+
+  <div id="cont"></div>
+
+  <section class="card search" aria-label="Search notes">
+    <input id="q" type="search" placeholder="Search notes – e.g. flip flop, GPU, Thevenin" autocomplete="off" aria-label="Search notes">
+    <ul class="results" id="results" hidden></ul>
   </section>
 
   <section class="card news" aria-labelledby="newsh">
@@ -44,7 +68,7 @@
   <section class="card" id="about" style="margin-top:1.2rem">
     <h2>About</h2>
     <p>Notes and lab material prepared for students of the Department of Electronics. Read them online on any phone or computer.</p>
-    <p><b>Use it as an app:</b> on an Android phone, open this site in Chrome and tap <b>Install app</b> (or Chrome menu ⋮ → <b>Add to Home screen</b>). Inside a unit, tap <b>Save for offline</b> to read it later without internet.</p>
+    <p><b>Use it as an app:</b> on an Android phone, open this site in Chrome and tap <b>Install app</b> (or Chrome menu ⋮ → <b>Add to Home screen</b>). Inside a unit, tap <b>Save for offline</b> to read it later without internet. See the <a href="install.html">step-by-step install guide</a>.</p>
     <p id="contact"></p>
   </section>
 </div>
@@ -54,14 +78,41 @@
 <script>document.write('<script src="courses.js?v=' + Date.now() + '"><\/script>')</script>
 <script>
 document.getElementById('by').textContent = SITE.name + ', ' + SITE.role + ', ' + SITE.college;
-document.getElementById('foot').textContent = '© ' + new Date().getFullYear() + ' ' + SITE.name + ', ' + SITE.college;
+setFooter();
 document.getElementById('news').innerHTML = NEWS.map(n => `<li><b>${n.date}</b> · ${n.text}</li>`).join('');
 document.getElementById('grid').innerHTML = COURSES.map(c => {
   const all = c.sections.flatMap(s => s.items), ready = all.filter(i => i.drive).length;
   const ico = c.img ? `<img class="ico" src="${c.img}" alt="" loading="lazy">` : '';
-  return `<a class="card course" href="course.html?c=${c.id}">${ico}<span class="txt"><h3>${c.title}</h3><p>${c.cls}</p>
+  return `<a class="card course" href="course.html?c=${c.id}">${ico}<span class="txt"><h3>${c.title}${all.some(isNew) ? ' ' + NEWTAG : ''}</h3><p>${c.cls}</p>
     <span class="count">${ready} of ${all.length} available</span></span></a>`;
 }).join('');
+// Continue reading (remembered on this phone / computer)
+const last = LAST.get();
+if (last) {
+  const C = COURSES.find(x => x.id === last.c), I = C && C.sections[last.s] && C.sections[last.s].items[last.i];
+  if (I && (I.scan || I.drive)) {
+    const p = I.scan && last.p > 1 && last.p <= I.pages ? last.p : 0;
+    document.getElementById('cont').innerHTML = `<a class="card cont" href="view.html?c=${C.id}&s=${last.s}&i=${last.i}${p ? '#pg' + p : ''}">
+      <span><small>Continue reading</small><b>${esc(C.title)}</b> · ${esc(I.title)}${p ? ` <em>· page ${p} of ${I.pages}</em>` : ''}</span><span class="go">Continue →</span></a>`;
+  }
+}
+// Search across all units
+const IDX = [];
+COURSES.forEach(C => C.sections.forEach((S, si) => S.items.forEach((I, ii) => {
+  if (I.drive || I.scan) IDX.push({ C, I, si, ii, t: (C.title + ' ' + I.title + ' ' + (I.topics || '')).toLowerCase() });
+})));
+const qi = document.getElementById('q'), rs = document.getElementById('results');
+qi.addEventListener('input', () => {
+  const w = qi.value.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!w.length) { rs.hidden = true; rs.innerHTML = ''; return; }
+  const re = new RegExp('(' + w.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'ig');
+  const hl = t => esc(t).replace(re, '<mark>$1</mark>');
+  const hits = IDX.filter(x => w.every(k => x.t.includes(k))).slice(0, 30);
+  rs.hidden = false;
+  rs.innerHTML = hits.length ? hits.map(x => `<li><a href="view.html?c=${x.C.id}&s=${x.si}&i=${x.ii}"><b>${hl(x.I.title)}</b>${isNew(x.I) ? ' ' + NEWTAG : ''}
+      <small>${esc(x.C.title)}${x.I.topics ? ' — ' + hl(x.I.topics) : ''}</small></a></li>`).join('')
+    : '<li class="none">No units found. Try a shorter or different word.</li>';
+});
 const bits = [];
 if (SITE.email) bits.push(`Email: <a href="mailto:${SITE.email}">${SITE.email}</a>`);
 if (SITE.youtube) bits.push(`<a href="${SITE.youtube}">YouTube channel</a>`);

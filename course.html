@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Course | e-VENUe</title>
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
+<script>try{if(localStorage.getItem('evenue_theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f5c63">
 <link rel="apple-touch-icon" href="app-icon-192.png">
@@ -23,7 +24,7 @@
 </head>
 <body>
 <div class="top"><a href="index.html">e-VENUe</a>
-  <nav><a href="index.html#courses">All courses</a></nav></div>
+  <nav><a href="index.html#courses">All courses</a><button class="themebtn" onclick="toggleTheme()">☾</button></nav></div>
 <div class="wrap">
   <p class="back"><a href="index.html">← Back to courses</a></p>
   <section class="hero" style="padding-top:.5rem">
@@ -41,10 +42,10 @@ document.title = c.title + ' | e-VENUe';
 document.getElementById('title').textContent = c.title;
 document.getElementById('cls').textContent = c.cls;
 document.getElementById('book').textContent = c.book ? 'Textbook: ' + c.book : '';
-document.getElementById('foot').textContent = '© ' + new Date().getFullYear() + ' ' + SITE.name + ', ' + SITE.college;
+setFooter();
 document.getElementById('sections').innerHTML = c.sections.map((s, si) => `
   <section class="card"><h2>${s.heading}</h2>${s.banner?`<div class="banner">${s.banner}${s.note?`<small>${s.note}</small>`:''}</div>`:''}<ul class="list">
-  ${s.items.map((it, ii) => `<li><div><strong>${it.title}</strong>${it.scan ? `<span class="tag ok" id="t${si}_${ii}" hidden>✓ Offline</span>` : ''}
+  ${s.items.map((it, ii) => `<li><div><strong>${it.title}</strong>${isNew(it) ? NEWTAG : ''}${it.scan ? `<span class="tag ok" id="t${si}_${ii}" hidden>✓ Offline</span>` : ''}
       ${it.topics ? `<div class="book">${it.topics}</div>` : ''}</div>
     ${it.drive || it.scan ? `<a class="btn${!it.scan ? ' needsnet' : ''}" href="view.html?c=${c.id}&s=${si}&i=${ii}">Read${it.pages ? ' · ' + it.pages + ' pp' : ''}</a>`
                : '<span class="soon">Coming soon</span>'}</li>`).join('')}

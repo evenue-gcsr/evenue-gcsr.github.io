@@ -31,3 +31,34 @@ function installApp() {
   installEvt.prompt();
   installEvt.userChoice.finally(() => { installEvt = null; showInstall(false); });
 }
+
+// ---- shared helpers: night mode, "continue reading", NEW badges, footer ----
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+};
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  store.set('evenue_theme', t);
+  document.querySelectorAll('.themebtn').forEach(b => {
+    b.textContent = t === 'dark' ? '☀' : '☾';
+    b.title = t === 'dark' ? 'Day mode' : 'Night mode';
+    b.setAttribute('aria-label', b.title);
+  });
+}
+function toggleTheme() { setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); }
+setTheme(store.get('evenue_theme') === 'dark' ? 'dark' : 'light');
+
+const LAST = {
+  get() { try { return JSON.parse(store.get('evenue_last')); } catch (e) { return null; } },
+  set(o) { store.set('evenue_last', JSON.stringify(o)); },
+};
+// An item counts as new for 14 days after its "added" date (YYYY-MM-DD in courses.js)
+const isNew = it => !!it.added && Date.now() - new Date(it.added + 'T00:00:00') < 14 * 864e5;
+const NEWTAG = '<span class="tag new">NEW</span>';
+const esc = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+function setFooter() {
+  const f = document.getElementById('foot');
+  if (f) f.innerHTML = '© ' + new Date().getFullYear() + ' ' + esc(SITE.name) + ', ' + esc(SITE.college) +
+    '<br><span class="cpy">For students\' personal study only. Please do not copy, print for sale or re-upload these notes.</span>';
+}

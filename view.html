@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Read | e-VENUe</title>
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
+<script>try{if(localStorage.getItem('evenue_theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <style>
 .scan{max-width:900px;margin:0 auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .scan figure{margin:0 0 18px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.06);overflow:hidden}
@@ -22,8 +23,11 @@
 .navbtns span{flex:1}
 .mbar{position:sticky;top:0;z-index:5;display:flex;gap:.5rem;background:var(--bg);padding:.5rem 0;margin:0 0 12px;border-bottom:1px solid var(--line)}
 .mbar select{flex:1 1 0;width:0;min-width:0;text-overflow:ellipsis;font:.88rem Arial,sans-serif;padding:.5rem .4rem;border:1px solid #cfc9bb;border-radius:6px;background:#fff;color:var(--ink)}
-.mbar select.pgsel{flex:0 0 auto;width:8.2rem}
+.mbar select.pgsel{flex:0 0 auto;width:6.6rem}
 .scan figure{scroll-margin-top:64px}
+.scanwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.zbtn{flex:0 0 auto;font:bold .85rem Arial,sans-serif;padding:.45rem .55rem;border:1px solid #cfc9bb;border-radius:6px;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
+.rside .zbtn{width:100%;padding:.5rem}
 .mwho{text-align:center;font:.82rem/1.5 Arial,sans-serif;color:#6a7280;margin:16px auto 4px;max-width:900px;padding-top:12px;border-top:1px solid var(--line)}
 .mwho b{color:var(--accent)}
 @media (min-width:1180px){.mbar,.mwho{display:none}}
@@ -67,7 +71,7 @@
 </head>
 <body>
 <div class="top"><a href="index.html">e-VENUe</a>
-  <nav><a href="index.html#courses">All courses</a></nav></div>
+  <nav><a href="index.html#courses">All courses</a><button class="themebtn" onclick="toggleTheme()">☾</button></nav></div>
 <div class="reader">
 <aside class="side lside" id="lside"></aside>
 <div class="wrap">
@@ -80,6 +84,7 @@
 </div>
 <aside class="side rside" id="rside"></aside>
 </div>
+<footer id="foot"></footer>
 <script src="app.js"></script>
 <script>document.write('<script src="courses.js?v=' + Date.now() + '"><\/script>')</script>
 <script>
@@ -92,6 +97,7 @@ else {
   document.title = it.title + ' | ' + c.title;
   document.getElementById('title').textContent = c.title + ' · ' + it.title;
   document.getElementById('back').href = 'course.html?c=' + c.id;
+  setFooter();
   const sec = c.sections[+q.get('s')];
   if (sec.banner) document.getElementById('title').insertAdjacentHTML('afterend', '<div class="banner">' + sec.banner + '</div>');
   // ---- side panels and previous/next ----
@@ -115,7 +121,7 @@ else {
   document.getElementById('lside').innerHTML = L;
   let R = '';
   if (it.topics) R += '<div class="pane"><h4>Topics in this ' + (/^Experiment/.test(it.title) ? 'experiment' : 'unit') + '</h4><p class="topics">' + esc(it.topics) + '</p></div>';
-  if (it.scan && it.pages) R += '<div class="pane" id="offslot"><h4>Offline reading</h4></div>';
+  if (it.scan && it.pages) R += '<div class="pane"><h4>Page size</h4><button class="zbtn" type="button" aria-label="Change page size"></button></div><div class="pane" id="offslot"><h4>Offline reading</h4></div>';
   R += '<div class="pane who"><h4>Prepared by</h4><b>' + esc(SITE.name) + '</b><br>' + esc(SITE.role) + '<br>' + esc(SITE.college) + '</div>';
   document.getElementById('rside').innerHTML = R;
   document.getElementById('mwho').innerHTML = 'Prepared by <b>' + esc(SITE.name) + '</b><br>' + esc(SITE.role) + ', ' + esc(SITE.college);
@@ -127,7 +133,7 @@ else {
     if (g) mo += c.sections.length > 1 ? '<optgroup label="' + esc(S.heading) + '">' + g + '</optgroup>' : g;
   });
   let mb = '<select aria-label="Go to unit" id="usel">' + mo + '</select>';
-  if (it.scan && it.pages) { let po = ''; for (let p = 1; p <= it.pages; p++) po += '<option value="' + p + '">Page ' + p + ' / ' + it.pages + '</option>'; mb += '<select class="pgsel" aria-label="Go to page" id="psel">' + po + '</select>'; }
+  if (it.scan && it.pages) { let po = ''; for (let p = 1; p <= it.pages; p++) po += '<option value="' + p + '">Pg ' + p + ' / ' + it.pages + '</option>'; mb += '<select class="pgsel" aria-label="Go to page" id="psel">' + po + '</select><button class="zbtn" type="button" aria-label="Change page size"></button>'; }
   document.getElementById('mbar').innerHTML = mb;
   document.getElementById('usel').onchange = e => { const [a, b] = e.target.value.split('_'); location.href = 'view.html?c=' + c.id + '&s=' + a + '&i=' + b; };
   const psel = document.getElementById('psel');
@@ -141,7 +147,7 @@ else {
     let h = '<p class="pgcount">' + n + ' pages · scroll down to read</p><div class="scan">';
     for (let p = 1; p <= n; p++)
       h += '<figure id="pg' + p + '"><img src="' + it.scan + '/p' + pad(p) + '.webp" alt="Page ' + p + '" loading="' + (p <= 2 ? 'eager' : 'lazy') + '" draggable="false"><figcaption>Page ' + p + ' of ' + n + '</figcaption></figure>';
-    doc.innerHTML = '<div class="offbar" id="offbar"></div>' + h + '</div>';
+    doc.innerHTML = '<div class="offbar" id="offbar"></div><div class="scanwrap">' + h + '</div></div>';
     if (OFF.ok) {
       const bar = document.getElementById('offbar');
       const draw = async () => {
@@ -177,11 +183,32 @@ else {
       }), { rootMargin: '-45% 0px -50% 0px' });
       s.querySelectorAll('figure').forEach(f => io.observe(f));
     }
+    // Remember where the student is, for "Continue reading" on the home page
+    let cur = 1;
+    const remember = () => LAST.set({ c: c.id, s: si, i: ii, p: cur, at: Date.now() });
+    if ('IntersectionObserver' in window) {
+      const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { cur = +e.target.id.slice(2); remember(); } }), { rootMargin: '-45% 0px -50% 0px' });
+      s.querySelectorAll('figure').forEach(f => io2.observe(f));
+    }
+    const hp = +((location.hash.match(/^#pg(\d+)$/) || [])[1] || 0);
+    if (hp >= 1 && hp <= n) { cur = hp; setTimeout(() => document.getElementById('pg' + hp).scrollIntoView(), 250); }
+    remember();
+    // Page size (zoom): 100% → 150% → 200%
+    const ZL = [1, 1.5, 2], sw = doc.querySelector('.scanwrap');
+    let z = +store.get('evenue_zoom'); if (!ZL.includes(z)) z = 1;
+    const applyZoom = keep => {
+      s.style.width = z > 1 ? (z * 100) + '%' : ''; s.style.maxWidth = z > 1 ? 'none' : '';
+      document.querySelectorAll('.zbtn').forEach(b => b.textContent = '🔍 ' + Math.round(z * 100) + '%');
+      if (keep) { document.getElementById('pg' + cur).scrollIntoView(); sw.scrollLeft = (sw.scrollWidth - sw.clientWidth) / 2; }
+    };
+    document.querySelectorAll('.zbtn').forEach(b => b.onclick = () => { z = ZL[(ZL.indexOf(z) + 1) % ZL.length]; store.set('evenue_zoom', z); applyZoom(true); });
+    applyZoom(false);
   } else {
     // Turn any Google Drive share link into the embedded preview link
     const m = it.drive.match(/\/d\/([^/?#]+)/) || it.drive.match(/[?&]id=([^&#]+)/);
     if (!navigator.onLine) { doc.innerHTML = '<div class="card">This item opens from Google Drive, so it needs an internet connection. Please connect and try again.</div>'; throw 0; }
     doc.innerHTML = '<iframe class="viewer" title="Document viewer" allow="autoplay"></iframe>';
+    LAST.set({ c: c.id, s: si, i: ii, p: 1, at: Date.now() });
     doc.firstChild.src = m ? 'https://drive.google.com/file/d/' + m[1] + '/preview' : it.drive;
   }
 }
