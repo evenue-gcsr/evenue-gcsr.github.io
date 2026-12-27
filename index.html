@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Course Resources | Dept. of Electronics, Sri GCSR Degree College</title>
+<title>e-VENUe | Course Notes, Sri GCSR Degree College</title>
 <meta name="description" content="Lecture notes and lab manuals for Electronics students at Sri GCSR Degree College, Rajam.">
 <link rel="stylesheet" href="styles.css?v=3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -18,16 +18,19 @@
 .tag{display:inline-block;font:bold .72rem Arial,sans-serif;border-radius:10px;padding:.1rem .5rem;margin-left:.4rem;vertical-align:middle}
 .tag.ok{background:#e3f2e8;color:#1e6b3a}.tag.net{background:#eee;color:#777}
 [hidden]{display:none!important}
+.hero .intro{max-width:46rem;line-height:1.6;margin:.6rem 0}
+.hero .by{font:italic .9rem Arial,sans-serif;color:var(--muted);margin:.4rem 0 0}
 </style>
 </head>
 <body>
-<div class="top"><a href="index.html">Electronics Course Resources</a>
+<div class="top"><a href="index.html">e-VENUe</a>
   <nav><a href="#courses">Courses</a><a href="#about">About</a><button class="installbtn" hidden onclick="installApp()">Install app</button></nav></div>
 <div class="wrap">
   <section class="hero">
-    <h1 id="name"></h1>
-    <p class="role" id="role"></p>
-    <p id="college"></p>
+    <h1 id="name">e-VENUe</h1>
+    <p class="role">A learning venue for every student</p>
+    <p class="intro">Not every student has a textbook, a printer or a steady internet connection. e-VENUe was created so that every student can read the same clear, well-organised notes — unit by unit, page by page — free of cost, and even offline.</p>
+    <p class="by">Prepared by <span id="by"></span></p>
   </section>
 
   <section class="card news" aria-labelledby="newsh">
@@ -50,9 +53,7 @@
 <script src="app.js"></script>
 <script>document.write('<script src="courses.js?v=' + Date.now() + '"><\/script>')</script>
 <script>
-document.getElementById('name').textContent = SITE.name;
-document.getElementById('role').textContent = SITE.role;
-document.getElementById('college').textContent = SITE.college;
+document.getElementById('by').textContent = SITE.name + ', ' + SITE.role + ', ' + SITE.college;
 document.getElementById('foot').textContent = '© ' + new Date().getFullYear() + ' ' + SITE.name + ', ' + SITE.college;
 document.getElementById('news').innerHTML = NEWS.map(n => `<li><b>${n.date}</b> · ${n.text}</li>`).join('');
 document.getElementById('grid').innerHTML = COURSES.map(c => {

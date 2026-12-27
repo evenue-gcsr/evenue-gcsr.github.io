@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Course | Electronics Course Resources</title>
+<title>Course | e-VENUe</title>
 <link rel="stylesheet" href="styles.css?v=3">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f5c63">
@@ -22,7 +22,7 @@
 </style>
 </head>
 <body>
-<div class="top"><a href="index.html">Electronics Course Resources</a>
+<div class="top"><a href="index.html">e-VENUe</a>
   <nav><a href="index.html#courses">All courses</a></nav></div>
 <div class="wrap">
   <p class="back"><a href="index.html">← Back to courses</a></p>
@@ -37,7 +37,7 @@
 <script>
 const id = new URLSearchParams(location.search).get('c');
 const c = COURSES.find(x => x.id === id) || COURSES[0];
-document.title = c.title + ' | Electronics Course Resources';
+document.title = c.title + ' | e-VENUe';
 document.getElementById('title').textContent = c.title;
 document.getElementById('cls').textContent = c.cls;
 document.getElementById('book').textContent = c.book ? 'Textbook: ' + c.book : '';
