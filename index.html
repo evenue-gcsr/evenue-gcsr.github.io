@@ -6,10 +6,22 @@
 <title>Course Resources | Dept. of Electronics, Sri GCSR Degree College</title>
 <meta name="description" content="Lecture notes and lab manuals for Electronics students at Sri GCSR Degree College, Rajam.">
 <link rel="stylesheet" href="styles.css?v=3">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f5c63">
+<link rel="apple-touch-icon" href="app-icon-192.png">
+<style>
+.installbtn{margin-left:1.2rem;background:#e0a33a;color:#1c2430;border:0;border-radius:16px;padding:.3rem .9rem;font:bold .85rem Arial,sans-serif;cursor:pointer}
+.offbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:0 0 14px;font:.88rem Arial,sans-serif;color:#5a6575}
+.offbtn{background:#0f5c63;color:#fff;border:0;border-radius:6px;padding:.4rem .9rem;font:bold .85rem Arial,sans-serif;cursor:pointer}
+.offbtn.ghost{background:none;color:#0f5c63;border:1px solid #0f5c63}
+.offbtn:disabled{opacity:.6;cursor:default}
+.tag{display:inline-block;font:bold .72rem Arial,sans-serif;border-radius:10px;padding:.1rem .5rem;margin-left:.4rem;vertical-align:middle}
+.tag.ok{background:#e3f2e8;color:#1e6b3a}.tag.net{background:#eee;color:#777}
+</style>
 </head>
 <body>
 <div class="top"><a href="index.html">Electronics Course Resources</a>
-  <nav><a href="#courses">Courses</a><a href="#about">About</a></nav></div>
+  <nav><a href="#courses">Courses</a><a href="#about">About</a><button class="installbtn" hidden onclick="installApp()">Install app</button></nav></div>
 <div class="wrap">
   <section class="hero">
     <h1 id="name"></h1>
@@ -28,11 +40,13 @@
   <section class="card" id="about" style="margin-top:1.2rem">
     <h2>About</h2>
     <p>Notes and lab material prepared for students of the Department of Electronics. Read them online on any phone or computer.</p>
+    <p><b>Use it as an app:</b> on an Android phone, open this site in Chrome and tap <b>Install app</b> (or Chrome menu ⋮ → <b>Add to Home screen</b>). Inside a unit, tap <b>Save for offline</b> to read it later without internet.</p>
     <p id="contact"></p>
   </section>
 </div>
 <p class="credit" id="credit"></p>
 <footer id="foot"></footer>
+<script src="app.js"></script>
 <script>document.write('<script src="courses.js?v=' + Date.now() + '"><\/script>')</script>
 <script>
 document.getElementById('name').textContent = SITE.name;

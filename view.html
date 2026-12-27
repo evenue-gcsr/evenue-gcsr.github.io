@@ -13,6 +13,18 @@
 .pgcount{font-size:.85rem;color:#666;margin:-6px 0 14px}
 @media print{body{display:none!important}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f5c63">
+<link rel="apple-touch-icon" href="app-icon-192.png">
+<style>
+.installbtn{margin-left:1.2rem;background:#e0a33a;color:#1c2430;border:0;border-radius:16px;padding:.3rem .9rem;font:bold .85rem Arial,sans-serif;cursor:pointer}
+.offbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:0 0 14px;font:.88rem Arial,sans-serif;color:#5a6575}
+.offbtn{background:#0f5c63;color:#fff;border:0;border-radius:6px;padding:.4rem .9rem;font:bold .85rem Arial,sans-serif;cursor:pointer}
+.offbtn.ghost{background:none;color:#0f5c63;border:1px solid #0f5c63}
+.offbtn:disabled{opacity:.6;cursor:default}
+.tag{display:inline-block;font:bold .72rem Arial,sans-serif;border-radius:10px;padding:.1rem .5rem;margin-left:.4rem;vertical-align:middle}
+.tag.ok{background:#e3f2e8;color:#1e6b3a}.tag.net{background:#eee;color:#777}
+</style>
 </head>
 <body>
 <div class="top"><a href="index.html">Electronics Course Resources</a>
@@ -22,6 +34,7 @@
   <h2 id="title"></h2>
   <div id="doc"></div>
 </div>
+<script src="app.js"></script>
 <script>document.write('<script src="courses.js?v=' + Date.now() + '"><\/script>')</script>
 <script>
 const q = new URLSearchParams(location.search);
@@ -39,12 +52,34 @@ else {
     let h = '<p class="pgcount">' + n + ' pages · scroll down to read</p><div class="scan">';
     for (let p = 1; p <= n; p++)
       h += '<figure><img src="' + it.scan + '/p' + pad(p) + '.webp" alt="Page ' + p + '" loading="' + (p <= 2 ? 'eager' : 'lazy') + '" draggable="false"><figcaption>Page ' + p + ' of ' + n + '</figcaption></figure>';
-    doc.innerHTML = h + '</div>';
+    doc.innerHTML = '<div class="offbar" id="offbar"></div>' + h + '</div>';
+    if (OFF.ok) {
+      const bar = document.getElementById('offbar');
+      const draw = async () => {
+        const got = await OFF.count(it);
+        if (got === n) {
+          bar.innerHTML = '<span class="tag ok" style="margin:0">✓ Saved – opens without internet</span><button class="offbtn ghost" id="offrm">Remove from phone</button>';
+          document.getElementById('offrm').onclick = async () => { await OFF.remove(it); draw(); };
+        } else if (!navigator.onLine && got === 0) {
+          bar.innerHTML = '<div class="card" style="margin:0;width:100%">You are offline and this ' + (/^Experiment/.test(it.title) ? 'experiment' : 'unit') + ' is not saved on your phone yet. Connect to the internet, open it again and tap <b>Save for offline</b>.</div>';
+          document.querySelector('.scan').hidden = true;
+        } else {
+          bar.innerHTML = '<button class="offbtn" id="offsave">Save for offline</button><span id="offmsg">Keep this ' + (/^Experiment/.test(it.title) ? 'experiment' : 'unit') + ' on your phone to read without internet</span>';
+          document.getElementById('offsave').onclick = async e => {
+            e.target.disabled = true; const m = document.getElementById('offmsg');
+            try { await OFF.save(it, (k, t) => { m.textContent = 'Saving… ' + k + ' of ' + t + ' pages'; }); draw(); }
+            catch (err) { m.textContent = 'Could not save – check your internet and try again.'; e.target.disabled = false; }
+          };
+        }
+      };
+      draw();
+    }
     const s = doc.querySelector('.scan');
     ['contextmenu', 'dragstart', 'copy'].forEach(e => s.addEventListener(e, ev => ev.preventDefault()));
   } else {
     // Turn any Google Drive share link into the embedded preview link
     const m = it.drive.match(/\/d\/([^/?#]+)/) || it.drive.match(/[?&]id=([^&#]+)/);
+    if (!navigator.onLine) { doc.innerHTML = '<div class="card">This item opens from Google Drive, so it needs an internet connection. Please connect and try again.</div>'; throw 0; }
     doc.innerHTML = '<iframe class="viewer" title="Document viewer" allow="autoplay"></iframe>';
     doc.firstChild.src = m ? 'https://drive.google.com/file/d/' + m[1] + '/preview' : it.drive;
   }

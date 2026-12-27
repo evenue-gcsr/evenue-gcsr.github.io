@@ -4,7 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Course | Electronics Course Resources</title>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f5c63">
+<link rel="apple-touch-icon" href="app-icon-192.png">
+<style>
+.installbtn{margin-left:1.2rem;background:#e0a33a;color:#1c2430;border:0;border-radius:16px;padding:.3rem .9rem;font:bold .85rem Arial,sans-serif;cursor:pointer}
+.offbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:0 0 14px;font:.88rem Arial,sans-serif;color:#5a6575}
+.offbtn{background:#0f5c63;color:#fff;border:0;border-radius:6px;padding:.4rem .9rem;font:bold .85rem Arial,sans-serif;cursor:pointer}
+.offbtn.ghost{background:none;color:#0f5c63;border:1px solid #0f5c63}
+.offbtn:disabled{opacity:.6;cursor:default}
+.tag{display:inline-block;font:bold .72rem Arial,sans-serif;border-radius:10px;padding:.1rem .5rem;margin-left:.4rem;vertical-align:middle}
+.tag.ok{background:#e3f2e8;color:#1e6b3a}.tag.net{background:#eee;color:#777}
+</style>
 </head>
 <body>
 <div class="top"><a href="index.html">Electronics Course Resources</a>
@@ -14,9 +26,11 @@
   <section class="hero" style="padding-top:.5rem">
     <h1 id="title"></h1><p class="role" id="cls"></p><p class="book" id="book"></p>
   </section>
+  <div id="offall"></div>
   <div id="sections"></div>
 </div>
 <footer id="foot"></footer>
+<script src="app.js"></script>
 <script>document.write('<script src="courses.js?v=' + Date.now() + '"><\/script>')</script>
 <script>
 const id = new URLSearchParams(location.search).get('c');
@@ -28,11 +42,34 @@ document.getElementById('book').textContent = c.book ? 'Textbook: ' + c.book : '
 document.getElementById('foot').textContent = '© ' + new Date().getFullYear() + ' ' + SITE.name + ', ' + SITE.college;
 document.getElementById('sections').innerHTML = c.sections.map((s, si) => `
   <section class="card"><h2>${s.heading}</h2><ul class="list">
-  ${s.items.map((it, ii) => `<li><div><strong>${it.title}</strong>
+  ${s.items.map((it, ii) => `<li><div><strong>${it.title}</strong>${it.scan ? `<span class="tag ok" id="t${si}_${ii}" hidden>✓ Offline</span>` : ''}
       ${it.topics ? `<div class="book">${it.topics}</div>` : ''}</div>
-    ${it.drive ? `<a class="btn" href="view.html?c=${c.id}&s=${si}&i=${ii}">Read${it.pages ? ' · ' + it.pages + ' pp' : ''}</a>`
+    ${it.drive || it.scan ? `<a class="btn${!it.scan ? ' needsnet' : ''}" href="view.html?c=${c.id}&s=${si}&i=${ii}">Read${it.pages ? ' · ' + it.pages + ' pp' : ''}</a>`
                : '<span class="soon">Coming soon</span>'}</li>`).join('')}
   </ul></section>`).join('');
+// Offline status and "save whole course"
+const scans = c.sections.flatMap((s, si) => s.items.map((it, ii) => ({ it, si, ii }))).filter(x => x.it.scan && x.it.pages);
+async function refreshTags() {
+  let all = true;
+  for (const x of scans) { const done = (await OFF.count(x.it)) === x.it.pages; document.getElementById('t' + x.si + '_' + x.ii).hidden = !done; all = all && done; }
+  return all;
+}
+if (scans.length && OFF.ok) {
+  const box = document.getElementById('offall');
+  box.className = 'offbar';
+  box.innerHTML = '<button class="offbtn" id="saveall">Save whole course for offline</button><span id="offmsg"></span>';
+  const btn = document.getElementById('saveall'), msg = document.getElementById('offmsg');
+  refreshTags().then(all => { if (all) { btn.disabled = true; btn.textContent = '✓ Whole course saved for offline'; } });
+  btn.onclick = async () => {
+    const total = scans.reduce((a, x) => a + x.it.pages, 0); let base = 0;
+    btn.disabled = true;
+    try {
+      for (const x of scans) { await OFF.save(x.it, n => { msg.textContent = 'Saving… ' + (base + n) + ' of ' + total + ' pages'; }); base += x.it.pages; }
+      msg.textContent = ''; btn.textContent = '✓ Whole course saved for offline'; refreshTags();
+    } catch (e) { msg.textContent = 'Could not save – check your internet and try again.'; btn.disabled = false; refreshTags(); }
+  };
+}
+if (!navigator.onLine) document.querySelectorAll('.needsnet').forEach(a => { a.outerHTML = '<span class="tag net">Needs internet</span>'; });
 </script>
 </body>
 </html>
