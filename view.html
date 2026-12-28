@@ -146,7 +146,7 @@ else {
     const n = it.pages, pad = x => String(x).padStart(2, '0');
     let h = '<p class="pgcount">' + n + ' pages · scroll down to read</p><div class="scan">';
     for (let p = 1; p <= n; p++)
-      h += '<figure id="pg' + p + '"><img src="' + it.scan + '/p' + pad(p) + '.webp" alt="Page ' + p + '" loading="' + (p <= 2 ? 'eager' : 'lazy') + '" draggable="false"><figcaption>Page ' + p + ' of ' + n + '</figcaption></figure>';
+      h += '<figure id="pg' + p + '"><img src="' + it.scan + '/p' + pad(p) + '.webp" alt="Page ' + p + '" loading="' + (p <= 2 ? 'eager' : 'lazy') + '" draggable="false"' + (it.ratio ? ' style="aspect-ratio:' + it.ratio + '"' : '') + '><figcaption>Page ' + p + ' of ' + n + '</figcaption></figure>';
     doc.innerHTML = '<div class="offbar" id="offbar"></div><div class="scanwrap">' + h + '</div></div>';
     if (OFF.ok) {
       const bar = document.getElementById('offbar');
