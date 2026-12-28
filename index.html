@@ -24,6 +24,9 @@
 .hero .howto{margin:.7rem 0 0;font-size:.92rem}
 .hero h1{text-align:center;font-size:2.8rem;letter-spacing:.02em;margin-bottom:.5rem}
 @media (max-width:600px){.hero h1{font-size:2.2rem}}
+body{position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(hero-bg.svg) center top/1200px auto repeat;opacity:.075;pointer-events:none}
+[data-theme=dark] body::before{opacity:.13;filter:invert(1) hue-rotate(180deg)}
 .cont{display:flex;justify-content:space-between;align-items:center;gap:1rem;text-decoration:none;color:var(--ink);border-left:5px solid var(--accent);font-family:Arial,sans-serif}
 .cont small{display:block;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.15rem}
 .cont b{color:var(--accent)}.cont em{color:var(--muted);font-style:normal;font-size:.88rem}
