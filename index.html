@@ -36,6 +36,12 @@
 .results .none{padding:.5rem .4rem;color:var(--muted);font:.9rem Arial,sans-serif}
 mark{background:#fbe3a6;color:inherit;padding:0 1px;border-radius:2px}
 @media (max-width:600px){.cont{flex-direction:column;align-items:flex-start;gap:.6rem}}
+.cgroup{margin-bottom:.6rem}
+.gbanner{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--accent);color:#fff;border-left:6px solid var(--accent2);border-radius:8px;padding:.7rem 1.1rem;margin:1.2rem 0 1rem;font-family:Arial,sans-serif}
+.gbanner b{font-size:1.08rem;letter-spacing:.02em}
+.gbanner small{display:block;font-size:.84rem;opacity:.88;margin-top:.1rem}
+.gcount{background:rgba(255,255,255,.18);border-radius:20px;padding:.15rem .7rem;font-size:.8rem;white-space:nowrap}
+[data-theme=dark] .gbanner{background:#174a4f}
 </style>
 </head>
 <body>
@@ -63,7 +69,7 @@ mark{background:#fbe3a6;color:inherit;padding:0 1px;border-radius:2px}
   </section>
 
   <h2 id="courses">Courses</h2>
-  <div class="grid" id="grid"></div>
+  <div id="grid"></div>
 
   <section class="card" id="about" style="margin-top:1.2rem">
     <h2>About</h2>
@@ -80,11 +86,19 @@ mark{background:#fbe3a6;color:inherit;padding:0 1px;border-radius:2px}
 document.getElementById('by').textContent = SITE.name + ', ' + SITE.role + ', ' + SITE.college;
 setFooter();
 document.getElementById('news').innerHTML = NEWS.map(n => `<li><b>${n.date}</b> · ${n.text}</li>`).join('');
-document.getElementById('grid').innerHTML = COURSES.map(c => {
+const courseCard = c => {
   const all = c.sections.flatMap(s => s.items), ready = all.filter(i => i.drive).length;
   const ico = c.img ? `<img class="ico" src="${c.img}" alt="" loading="lazy">` : '';
   return `<a class="card course" href="course.html?c=${c.id}">${ico}<span class="txt"><h3>${c.title}${all.some(isNew) ? ' ' + NEWTAG : ''}</h3><p>${c.cls}</p>
     <span class="count">${ready} of ${all.length} available</span></span></a>`;
+};
+// One section per student group, each with its own banner
+const groupList = (typeof GROUPS !== 'undefined' ? GROUPS : []).concat([{ id: null, title: 'Other courses', note: '' }]);
+document.getElementById('grid').innerHTML = groupList.map(g => {
+  const cs = COURSES.filter(c => g.id ? c.group === g.id : !groupList.some(x => x.id && x.id === c.group));
+  if (!cs.length) return '';
+  return `<section class="cgroup"><div class="gbanner"><span><b>${esc(g.title)}</b>${g.note ? `<small>${esc(g.note)}</small>` : ''}</span>
+    <span class="gcount">${cs.length} course${cs.length > 1 ? 's' : ''}</span></div><div class="grid">${cs.map(courseCard).join('')}</div></section>`;
 }).join('');
 // Continue reading (remembered on this phone / computer)
 const last = LAST.get();

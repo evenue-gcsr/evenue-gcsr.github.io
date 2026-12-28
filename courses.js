@@ -28,9 +28,17 @@ const NEWS = [
   { date: "Dec 2026", text: "Digital Electronics lab: Experiments 4 and 5 added." },
 ];
 
+// Course groups shown as separate sections on the home page
+const GROUPS = [
+  { id: "em", title: "Electronics Minor", note: "Courses for students with Electronics as a minor subject" },
+  { id: "cs", title: "Computer Science", note: "Courses for B.Sc. Computer Science students" },
+  { id: "sec", title: "Skill Enhancement Courses", note: "Common to all students" },
+];
+
 const COURSES = [
   {
     id: "aif",
+    group: "sec",
     img: "icon-aif.webp",
     credit: { by: "Tokumeigakarinoaoshima", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:SoftBank_pepper.JPG" },
     title: "AI Fundamentals",
@@ -61,6 +69,7 @@ const COURSES = [
   },
   {
     id: "ai",
+    group: "sec",
     img: "icon-ai.webp",
     credit: { by: "Alexis Doine", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:Jaguar_I-Pace_Waymo_driverless_car_in_Century_City_(August_2024).jpg" },
     title: "Applications of Artificial Intelligence",
@@ -87,6 +96,7 @@ const COURSES = [
   },
   {
     id: "ct",
+    group: "em",
     img: "icon-ct.webp",
     credit: { by: "Cyril Mechkov", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Biasing_battery_diode_vom_1000.jpg" },
     title: "Circuit Theory and Electronic Devices",
@@ -115,6 +125,7 @@ const COURSES = [
   },
   {
     id: "co",
+    group: "cs",
     img: "icon-co.webp",
     credit: { by: "Davidson F", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:PCWare_IPM41-D3_Motherboard_(53162988285).jpg" },
     title: "Computer Organization",
@@ -171,6 +182,7 @@ const COURSES = [
   },
   {
     id: "de",
+    group: "em",
     img: "icon-de.webp",
     credit: { by: "RetroEditor", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:LED-7-Segment-Display.jpg" },
     title: "Digital Electronics",
@@ -216,6 +228,7 @@ const COURSES = [
   },
   {
     id: "rob",
+    group: "em",
     img: "icon-rob.webp",
     credit: { by: "Dependability", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:ASEA_and_ABB_industrial_robots.jpg" },
     title: "Robotics and Its Applications",
@@ -246,6 +259,7 @@ const COURSES = [
   },
   {
     id: "iot",
+    group: "cs",
     img: "icon-iot.webp",
     credit: { by: "Vowstar", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:NodeMCU_DEVKIT_1.0.jpg" },
     title: "Internet of Things (IoT)",
