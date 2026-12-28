@@ -4,12 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>e-VENUe | Course Notes, Sri GCSR Degree College</title>
-<meta name="description" content="Lecture notes and lab manuals for Electronics students at Sri GCSR Degree College, Rajam.">
+<meta name="description" content="e-VENUe: lecture notes and lab manuals for Electronics, Computer Science and AI courses at Sri GCSR Degree College, Rajam. Read online or offline.">
 <link rel="stylesheet" href="styles.css?v=4">
 <script>try{if(localStorage.getItem('evenue_theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f5c63">
 <link rel="apple-touch-icon" href="app-icon-192.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="e-VENUe">
+<meta property="og:title" content="e-VENUe – A learning venue for every student">
+<meta property="og:description" content="Lecture notes and lab manuals for Electronics, Computer Science and AI courses at Sri GCSR Degree College, Rajam. Read online or offline, free.">
+<meta property="og:image" content="https://evenue-gcsr.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://evenue-gcsr.github.io/">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 .installbtn{margin-left:1.2rem;background:#e0a33a;color:#1c2430;border:0;border-radius:16px;padding:.3rem .9rem;font:bold .85rem Arial,sans-serif;cursor:pointer}
 .offbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:0 0 14px;font:.88rem Arial,sans-serif;color:#5a6575}
@@ -40,6 +51,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(hero-bg
 .results small{display:block;color:var(--muted);font-size:.8rem;margin-top:.1rem}
 .results .none{padding:.5rem .4rem;color:var(--muted);font:.9rem Arial,sans-serif}
 mark{background:#fbe3a6;color:inherit;padding:0 1px;border-radius:2px}
+.results .rh{font:bold .72rem Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:.8rem .4rem .25rem;border-bottom:1px solid var(--line)}
+.pgtag{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:0 .5rem;font-size:.72rem;margin-left:.3rem;vertical-align:1px}
+[data-theme=dark] .pgtag{background:#1d7b83}
 @media (max-width:600px){.cont{flex-direction:column;align-items:flex-start;gap:.6rem}}
 .cgroup{margin-bottom:.6rem}
 .gbanner{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--accent);color:#fff;border-left:6px solid var(--accent2);border-radius:8px;padding:.7rem 1.1rem;margin:1.2rem 0 1rem;font-family:Arial,sans-serif}
@@ -64,7 +78,7 @@ mark{background:#fbe3a6;color:inherit;padding:0 1px;border-radius:2px}
   <div id="cont"></div>
 
   <section class="card search" aria-label="Search notes">
-    <input id="q" type="search" placeholder="Search notes – e.g. flip flop, GPU, Thevenin" autocomplete="off" aria-label="Search notes">
+    <input id="q" type="search" placeholder="Search all notes – e.g. flip flop, GPU, Thevenin" autocomplete="off" aria-label="Search notes">
     <ul class="results" id="results" hidden></ul>
   </section>
 
@@ -121,17 +135,44 @@ COURSES.forEach(C => C.sections.forEach((S, si) => S.items.forEach((I, ii) => {
   if (I.drive || I.scan) IDX.push({ C, I, si, ii, t: (C.title + ' ' + I.title + ' ' + (I.topics || '')).toLowerCase() });
 })));
 const qi = document.getElementById('q'), rs = document.getElementById('results');
-qi.addEventListener('input', () => {
+// Search inside every page of the notes (index loaded the first time the box is used)
+let FT = null, ftLoad = null;
+const loadFT = () => ftLoad || (ftLoad = fetch('search-index.json?v=1').then(r => r.json()).then(j => {
+  FT = [];
+  j.d.forEach(([c, s, i, pg]) => {
+    const C = COURSES.find(x => x.id === c), I = C && C.sections[s] && C.sections[s].items[i];
+    if (I) pg.forEach((t, k) => FT.push({ C, I, s, i, p: k + 1, t, l: t.toLowerCase() }));
+  });
+  runSearch();
+}).catch(() => { ftLoad = null; }));
+qi.addEventListener('focus', loadFT);
+const short = t => { const k = t.indexOf(':'); return k > 0 ? t.slice(0, k) : t; };
+function runSearch() {
   const w = qi.value.toLowerCase().split(/\s+/).filter(Boolean);
-  if (!w.length) { rs.hidden = true; rs.innerHTML = ''; return; }
+  if (!w.length || qi.value.trim().length < 2) { rs.hidden = true; rs.innerHTML = ''; return; }
+  loadFT();
   const re = new RegExp('(' + w.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'ig');
   const hl = t => esc(t).replace(re, '<mark>$1</mark>');
-  const hits = IDX.filter(x => w.every(k => x.t.includes(k))).slice(0, 30);
-  rs.hidden = false;
-  rs.innerHTML = hits.length ? hits.map(x => `<li><a href="view.html?c=${x.C.id}&s=${x.si}&i=${x.ii}"><b>${hl(x.I.title)}</b>${isNew(x.I) ? ' ' + NEWTAG : ''}
-      <small>${esc(x.C.title)}${x.I.topics ? ' — ' + hl(x.I.topics) : ''}</small></a></li>`).join('')
-    : '<li class="none">No units found. Try a shorter or different word.</li>';
-});
+  const hits = IDX.filter(x => w.every(k => x.t.includes(k))).slice(0, 15);
+  let h = hits.length ? '<li class="rh">Units</li>' + hits.map(x => `<li><a href="view.html?c=${x.C.id}&s=${x.si}&i=${x.ii}"><b>${hl(x.I.title)}</b>${isNew(x.I) ? ' ' + NEWTAG : ''}
+      <small>${esc(x.C.title)}${x.I.topics ? ' — ' + hl(x.I.topics) : ''}</small></a></li>`).join('') : '';
+  if (!FT) h += '<li class="none">Searching inside the notes…</li>';
+  else {
+    const cnt = x => w.reduce((a, k) => a + x.l.split(k).length - 1, 0);
+    const all = FT.filter(x => w.every(k => x.l.includes(k))).map(x => [cnt(x), x]).sort((a, b) => b[0] - a[0]).map(z => z[1]), ph = all.slice(0, 40);
+    if (ph.length) {
+      h += `<li class="rh">Inside the notes · ${all.length} page${all.length > 1 ? 's' : ''}${all.length > ph.length ? ' (first 40 shown)' : ''}</li>` + ph.map(x => {
+        const k = x.l.indexOf(w[0]), a = Math.max(0, k - 70), b = Math.min(x.t.length, k + w[0].length + 110);
+        const sn = (a > 0 ? '…' : '') + x.t.slice(a, b) + (b < x.t.length ? '…' : '');
+        return `<li><a href="view.html?c=${x.C.id}&s=${x.s}&i=${x.i}#pg${x.p}"><b>${esc(x.C.title)} · ${esc(short(x.I.title))}</b> <span class="pgtag">page ${x.p}</span>
+          <small>${hl(sn)}</small></a></li>`;
+      }).join('');
+    }
+    if (!hits.length && !ph.length) h = '<li class="none">Nothing found. Try a shorter or different word.</li>';
+  }
+  rs.hidden = false; rs.innerHTML = h;
+}
+qi.addEventListener('input', runSearch);
 const bits = [];
 if (SITE.email) bits.push(`Email: <a href="mailto:${SITE.email}">${SITE.email}</a>`);
 if (SITE.youtube) bits.push(`<a href="${SITE.youtube}">YouTube channel</a>`);
