@@ -21,6 +21,7 @@ const SITE = {
 
 /* What's new: newest first. Keep 3 to 5 lines. */
 const NEWS = [
+  { date: "Dec 2026", text: "Digital Electronics lab: Experiments 6 to 10 added." },
   { date: "Dec 2026", text: "New course: Digital Logic Design (II Semester, Computer Science), Units 1 to 5 and Experiments 1 to 9 added." },
   { date: "Dec 2026", text: "New course: Internet of Things (V Semester, Computer Science), Units 1 to 5 and Experiments 1 to 8 added." },
   { date: "Dec 2026", text: "New course: Computer Organization (III Semester), Units 1 to 5 and Experiments 1 to 7 added." },
@@ -270,6 +271,16 @@ const COURSES = [
           { title: "Experiment 5: Half Subtractor and Full Subtractor Using Gates", pages: 5,
             drive: "https://drive.google.com/file/d/1NwRGZW-mQG9iPlI_g0wAEjG2c94IZvco/view?usp=sharing", scan: "pages/de/e5",
             topics: "Design and verify half and full subtractors using EX-OR (7486), AND (7408), OR (7432) and NOT (7404) gates" },
+          { title: "Experiment 6: Multiplexer and Demultiplexer", pages: 4, scan: "pages/de/e6", added: "2026-12-30",
+            topics: "4×1 multiplexer and 1×4 demultiplexer using logic gates, verified in Multisim" },
+          { title: "Experiment 7: Decoder and Encoder Using Logic Gates", pages: 3, scan: "pages/de/e7", added: "2026-12-30",
+            topics: "2-to-4 decoder and 4-to-2 encoder with truth tables, verified in Multisim" },
+          { title: "Experiment 8: RS, JK, T and D Flip-Flops Using NAND Gates", pages: 4, scan: "pages/de/e8", added: "2026-12-30",
+            topics: "Truth tables of RS, JK, T and D flip-flops built from NAND gates in Multisim" },
+          { title: "Experiment 9: 4-bit Parallel Adder / Subtractor Using IC 7483", pages: 5, scan: "pages/de/e9", added: "2026-12-30",
+            topics: "4-bit binary adder and adder–subtractor using IC 7483 and EX-OR gates in Multisim" },
+          { title: "Experiment 10: BCD to Seven Segment Decoder Using IC 7447", pages: 4, scan: "pages/de/e10", added: "2026-12-30",
+            topics: "IC 7447 decoder/driver with a common-anode seven-segment display in NI Multisim" },
         ],
       },
     ],

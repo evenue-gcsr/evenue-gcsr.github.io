@@ -138,7 +138,7 @@ COURSES.forEach(C => C.sections.forEach((S, si) => S.items.forEach((I, ii) => {
 const qi = document.getElementById('q'), rs = document.getElementById('results');
 // Search inside every page of the notes (index loaded the first time the box is used)
 let FT = null, ftLoad = null;
-const loadFT = () => ftLoad || (ftLoad = fetch('search-index.json?v=2').then(r => r.json()).then(j => {
+const loadFT = () => ftLoad || (ftLoad = fetch('search-index.json?v=3').then(r => r.json()).then(j => {
   FT = [];
   j.d.forEach(([c, s, i, pg]) => {
     const C = COURSES.find(x => x.id === c), I = C && C.sections[s] && C.sections[s].items[i];
