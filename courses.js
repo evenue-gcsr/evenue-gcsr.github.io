@@ -32,9 +32,9 @@ const NEWS = [
 
 // Course groups shown as separate sections on the home page
 const GROUPS = [
+  { id: "sec", title: "Skill Enhancement Courses", note: "Common to all students" },
   { id: "em", title: "Electronics Minor", note: "Courses for students with Electronics as a minor subject" },
   { id: "cs", title: "Computer Science", note: "Courses for B.Sc. Computer Science students" },
-  { id: "sec", title: "Skill Enhancement Courses", note: "Common to all students" },
 ];
 
 const COURSES = [
