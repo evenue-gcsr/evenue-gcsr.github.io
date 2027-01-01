@@ -96,7 +96,7 @@ const COURSES = [
         ],
       },
       {
-        heading: "Units 4 & 5: Mathematical Sciences",
+        heading: "",
         banner: "Units 4–5 · Mathematics, Physics, Electronics, Chemistry",
         note: "Applicable to Mathematics, Physics, Electronics, Chemistry and any other mathematical sciences.",
         items: [

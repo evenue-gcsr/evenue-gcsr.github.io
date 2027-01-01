@@ -56,7 +56,7 @@ document.getElementById('cls').textContent = c.cls;
 document.getElementById('book').textContent = c.book ? 'Textbook: ' + c.book : '';
 setFooter();
 document.getElementById('sections').innerHTML = c.sections.map((s, si) => `
-  <section class="card"><h2>${s.heading}</h2>${s.banner?`<div class="banner">${s.banner}${s.note?`<small>${s.note}</small>`:''}</div>`:''}<ul class="list">
+  <section class="card">${s.heading?`<h2>${s.heading}</h2>`:''}${s.banner?`<div class="banner">${s.banner}${s.note?`<small>${s.note}</small>`:''}</div>`:''}<ul class="list">
   ${s.items.map((it, ii) => `<li><div><strong>${it.title}</strong>${isNew(it) ? NEWTAG : ''}${it.scan ? `<span class="tag ok" id="t${si}_${ii}" hidden>✓ Offline</span>` : ''}
       ${it.topics ? `<div class="book">${it.topics}</div>` : ''}</div>
     ${it.drive || it.scan ? `<a class="btn${!it.scan ? ' needsnet' : ''}" href="view.html?c=${c.id}&s=${si}&i=${ii}">Read${it.pages ? ' · ' + it.pages + ' pp' : ''}</a>`

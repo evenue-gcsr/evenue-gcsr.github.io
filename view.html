@@ -118,7 +118,7 @@ else {
   const si = +q.get('s'), ii = +q.get('i'), flat = [];
   let ul = '';
   c.sections.forEach((S, a) => {
-    if (c.sections.length > 1) ul += '<li class="sh">' + esc(S.heading) + '</li>';
+    if (c.sections.length > 1) ul += '<li class="sh">' + esc(S.heading || S.banner || '') + '</li>';
     S.items.forEach((I, b) => {
       const [k, rest] = split(I.title), lab = '<b>' + esc(k) + '</b>' + (rest ? ' · ' + esc(rest) : '');
       if (I.drive || I.scan) { flat.push({ a, b, k }); ul += '<li><a href="view.html?c=' + c.id + '&s=' + a + '&i=' + b + '"' + (a === si && b === ii ? ' class="cur" aria-current="page"' : '') + '>' + lab + '</a></li>'; }
@@ -142,7 +142,7 @@ else {
   c.sections.forEach((S, a) => {
     let g = '';
     S.items.forEach((I, b) => { if (I.drive || I.scan) { const [k, rest] = split(I.title); g += '<option value="' + a + '_' + b + '"' + (a === si && b === ii ? ' selected' : '') + '>' + esc(k + (rest ? ': ' + rest : '')) + '</option>'; } });
-    if (g) mo += c.sections.length > 1 ? '<optgroup label="' + esc(S.heading) + '">' + g + '</optgroup>' : g;
+    if (g) mo += c.sections.length > 1 ? '<optgroup label="' + esc(S.heading || S.banner || '') + '">' + g + '</optgroup>' : g;
   });
   let mb = '<select aria-label="Go to unit" id="usel">' + mo + '</select>';
   if (it.scan && it.pages) { let po = ''; for (let p = 1; p <= it.pages; p++) po += '<option value="' + p + '">Pg ' + p + ' / ' + it.pages + '</option>'; mb += '<select class="pgsel" aria-label="Go to page" id="psel">' + po + '</select><button class="zbtn" type="button" aria-label="Change page size"></button>'; }
