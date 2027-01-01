@@ -21,6 +21,7 @@ const SITE = {
 
 /* What's new: newest first. Keep 3 to 5 lines. */
 const NEWS = [
+  { date: "Jan 2027", text: "Applications of AI: Units 4 and 5 for Mathematical Sciences (Maths, Physics, Electronics, Chemistry) added." },
   { date: "Dec 2026", text: "Digital Electronics lab: Experiments 6 to 10 added." },
   { date: "Dec 2026", text: "New course: Digital Logic Design (II Semester, Computer Science), Units 1 to 5 and Experiments 1 to 9 added." },
   { date: "Dec 2026", text: "New course: Internet of Things (V Semester, Computer Science), Units 1 to 5 and Experiments 1 to 8 added." },
@@ -81,7 +82,7 @@ const COURSES = [
       {
         heading: "Lecture notes",
         banner: "Units 1–3 · Common to all students",
-        note: "Units 4 and 5 are different for each subject (Computers, Commerce, Physics, etc.) and will be added soon.",
+        note: "Units 4 and 5 are different for each subject. The Mathematical Sciences units are below; units for other subjects will be added soon.",
         items: [
           { title: "Unit 1: Infrastructure and Platforms for Building Applications using AI", pages: 17,
             drive: "https://drive.google.com/file/d/1ulc9ur64Y8FuvviJ0lc8gNUAvnvG9WP2/view?usp=sharing", scan: "pages/ai/u1",
@@ -92,6 +93,17 @@ const COURSES = [
           { title: "Unit 3: The AI Data Pipeline: From Collection to Model Readiness", pages: 14,
             drive: "https://drive.google.com/file/d/17jb37RJgArrdapjKndPI0SxG-4H3YeT3/view?usp=sharing", scan: "pages/ai/u3",
             topics: "Pipeline stages and components, data collection methods (surveys, sensors and IoT, logs, web scraping, APIs), annotation, preprocessing, splitting" },
+        ],
+      },
+      {
+        heading: "Units 4 & 5: Mathematical Sciences",
+        banner: "Units 4–5 · Mathematics, Physics, Electronics, Chemistry",
+        note: "Applicable to Mathematics, Physics, Electronics, Chemistry and any other mathematical sciences.",
+        items: [
+          { title: "Unit 4: AI in Physical Sciences (Physics & Chemistry Applications)", pages: 13, scan: "pages/ai/ms4", added: "2027-01-01",
+            topics: "Astronomical image analysis, CERN particle physics data, new superconductors and quantum materials, power grid and solar/wind energy, AlphaFold, drug discovery, reaction and property prediction" },
+          { title: "Unit 5: AI in Mathematics and Earth Sciences", pages: 12, scan: "pages/ai/ms5", added: "2027-01-01",
+            topics: "Patterns in fractals, chaos and number theory, theorem proving, optimization, Wolfram Alpha; climate and cyclone prediction, remote sensing, earthquake prediction, mineral, oil and groundwater exploration" },
         ],
       },
     ],
