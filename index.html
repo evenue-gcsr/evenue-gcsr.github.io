@@ -105,7 +105,7 @@ mark{background:#fbe3a6;color:inherit;padding:0 1px;border-radius:2px}
 <script>
 document.getElementById('by').textContent = SITE.name + ', ' + SITE.role + ', ' + SITE.college;
 setFooter();
-document.getElementById('news').innerHTML = NEWS.map(n => `<li><b>${n.date}</b> · ${n.text}</li>`).join('');
+document.getElementById('news').innerHTML = NEWS.slice(0, 3).map(n => `<li><b>${n.date}</b> · ${n.text}</li>`).join('');
 const courseCard = c => {
   const all = c.sections.flatMap(s => s.items), ready = all.filter(i => i.drive || i.scan).length;
   const ico = c.img ? `<img class="ico" src="${c.img}" alt="" loading="lazy">` : '';
