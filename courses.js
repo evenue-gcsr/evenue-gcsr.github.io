@@ -82,7 +82,6 @@ const COURSES = [
       {
         heading: "Lecture notes",
         banner: "Units 1–3 · Common to all students",
-        note: "Units 4 and 5 are different for each subject. The Mathematical Sciences units are below; units for other subjects will be added soon.",
         items: [
           { title: "Unit 1: Infrastructure and Platforms for Building Applications using AI", pages: 17,
             drive: "https://drive.google.com/file/d/1ulc9ur64Y8FuvviJ0lc8gNUAvnvG9WP2/view?usp=sharing", scan: "pages/ai/u1",
