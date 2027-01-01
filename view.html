@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Read | e-VENUe</title>
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <script>try{if(localStorage.getItem('evenue_theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <style>
 .scan{max-width:900px;margin:0 auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -26,6 +26,7 @@
 .mbar select.pgsel{flex:0 0 auto;width:6.6rem}
 .scan figure{scroll-margin-top:64px}
 .scanwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:600px){.scanwrap{margin:0 -1.5rem}.scan figure{border-left:0;border-right:0;border-radius:0}}
 .zbtn{flex:0 0 auto;font:bold .85rem Arial,sans-serif;padding:.45rem .55rem;border:1px solid #cfc9bb;border-radius:6px;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
 .rside .zbtn{width:100%;padding:.5rem}
 .mwho{text-align:center;font:.82rem/1.5 Arial,sans-serif;color:#6a7280;margin:16px auto 4px;max-width:900px;padding-top:12px;border-top:1px solid var(--line)}

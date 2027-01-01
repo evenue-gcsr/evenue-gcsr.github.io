@@ -57,3 +57,6 @@ footer .cpy{font-size:.78rem;opacity:.85}
 [data-theme=dark] .topics,[data-theme=dark] .who{color:var(--muted)}
 [data-theme=dark] .scan img{filter:brightness(.9)}
 [data-theme=dark] mark{background:#6b5520;color:#fff}
+
+/* Larger text on phones */
+@media (max-width:600px){html{font-size:18px}}
